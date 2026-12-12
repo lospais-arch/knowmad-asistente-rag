@@ -4,12 +4,14 @@
 
 Comisión #102550 · AI Automation (diplomatura) · Proyecto final: Asistente Autónomo de WhatsApp Desplegado
 Autor: Marcelo Pais · Knowmad SRL · marcelo@knowmad.ar
+Repositorio: https://github.com/lospais-arch/knowmad-asistente-rag
+Carpeta de Drive (misma entrega): https://drive.google.com/drive/folders/1NC18JoKid7jpgzlx7Ev8qKsHXIKGQtOv?usp=sharing
 
 Knowmad fabrica instalaciones físicas, material POP, packaging, obras y mobiliario a medida para empresas. Cada pedido de cotización que llega por el formulario web lo atiende un asistente que consulta la base de conocimiento de la empresa, cruza el pedido con el historial de la cuenta, clasifica el caso con un semáforo y elige una acción. Los socios reciben el resumen por correo y deciden. El asistente nunca informa precios, plazos de entrega ni compromisos.
 
 **Alcance de esta entrega:** el canal WhatsApp (Meta Cloud API) queda como canal previsto y no está implementado. Los nodos de WhatsApp se quitaron del workflow y el asistente funciona con el formulario web. El diseño (prompt, memoria de conversación, hoja `Contactos`, ramas `¿Canal WhatsApp?`) ya lo contempla; los pasos para activarlo están en la sección 7.
 
-## Contenido del repositorio
+## Contenido de la carpeta: workflows .json exportados, README y capturas
 
 | Archivo o carpeta | Qué contiene |
 |---|---|
@@ -23,7 +25,7 @@ Knowmad fabrica instalaciones físicas, material POP, packaging, obras y mobilia
 | `plantillas/` | Encabezados de las hojas `Contactos` y `Pedidos_entrantes` |
 | `capturas/` | Capturas del canvas y de ejecuciones |
 
-## 1. Caso de negocio y ROI
+## 1. Caso de negocio, ROI y justificación de la automatización
 
 ### Proceso manual que se automatiza
 
@@ -72,7 +74,7 @@ Al duplicar el volumen, el tiempo manual se duplica y el del asistente aumenta a
 
 La información que decide el caso (capacidades, exclusiones, módulos, políticas de cotización, casos de éxito) está en documentos que cambian con el negocio. Con RAG se actualizan subiendo un documento nuevo, sin tocar el workflow ni el prompt, y el agente responde con lo que Knowmad dice hoy.
 
-## 2. Arquitectura
+## 2. Arquitectura del workflow: entradas, RAG / Vector Store, AI Agent y manejo de errores
 
 **Entradas (tres activas y una prevista):**
 1. Webhook `POST /pedido-cotizacion` con el formulario web.
@@ -82,12 +84,14 @@ La información que decide el caso (capacidades, exclusiones, módulos, polític
 
 **Flujo:** normalizar y validar → leer historial y contactos → preparar el texto para el agente → agente (modelo, memoria de la conversación, base de conocimiento, parser estructurado) → validar la decisión → registrar en Sheets → avisar a los socios por correo → responder al cliente.
 
+**Cumple los mínimos del sistema:** dos entradas distintas (Webhook y Google Sheets), RAG con Supabase como Vector Store y embeddings de OpenAI, un AI Agent con System Prompt y Structured Output Parser, y un camino explícito de manejo de errores (sección 5).
+
 **Salidas:**
 - Formulario web: borrador de respuesta en Gmail para que un socio lo revise y lo envíe, y respuesta HTTP al formulario (200 calificado, 202 en revisión manual, 400 datos incompletos).
 - Google Sheets: fila nueva en `Pedidos_entrantes` con canal, semáforo, acción, motivo y resumen.
 - Correo a los socios con el resumen.
 
-## 3. Modelo: nube frente a local
+## 3. Elección del modelo LLM (local vs. nube) y de la base de datos vectorial para RAG
 
 **Decisión: OpenAI GPT-4o mini para el agente y `text-embedding-3-small` para los embeddings.**
 
@@ -101,7 +105,7 @@ La información que decide el caso (capacidades, exclusiones, módulos, polític
 
 **Vector store:** Supabase con pgvector, porque es Postgres estándar, tiene plan gratuito y se integra de forma nativa con n8n. Los documentos se dividen en fragmentos de 800 caracteres con 100 de solapamiento, para que cada fragmento conserve una idea completa y no se pierda contexto en los cortes. El agente recupera los 4 fragmentos más cercanos.
 
-## 4. Por qué un agente con RAG y no un nodo de IA simple
+## 4. Por qué se requiere un AI Agent con RAG en lugar de una consulta estática (o un nodo de IA simple)
 
 - **Decide qué buscar.** Un pedido puede tocar capacidades, módulos, políticas y casos previos. El agente formula la consulta que necesita y puede repetirla si el primer resultado no alcanza. Un nodo simple recibe un contexto fijo.
 - **Elige una acción entre cinco** (cotizar a medida, cotizar con módulos, pedir información, derivar, declinar) y la justifica. No solo redacta un texto.
@@ -109,7 +113,7 @@ La información que decide el caso (capacidades, exclusiones, módulos, polític
 - **Se actualiza sin tocar el flujo.** Cambiar una política es cambiar un documento. Con una consulta estática habría que editar el prompt o el workflow cada vez.
 - **Reduce el riesgo de inventar.** Responde con fragmentos recuperados y tiene prohibido dar precios y plazos.
 
-## 5. Manejo de errores y casos límite
+## 5. Manejo de errores: puntos del flujo donde algo puede fallar y cómo se gestionan
 
 | # | Qué puede fallar | Cómo lo gestiona el workflow |
 |---|---|---|
@@ -120,7 +124,7 @@ La información que decide el caso (capacidades, exclusiones, módulos, polític
 | 5 | Falla cualquier otro nodo (Gmail, Sheets, credencial vencida) | `workflow-errores.json` usa un Error Trigger y avisa por correo con el nodo, el mensaje y el enlace a la ejecución. Se asigna en Settings > Error workflow del workflow principal. |
 | 6 | Ambigüedad o pedido fuera de alcance | El System Prompt obliga a pedir información o derivar a un socio, y a declinar con cortesía lo que Knowmad no hace. |
 
-## 6. System Prompt completo
+## 6. System Prompt completo del agente
 
 El prompt contempla los canales web y WhatsApp; en esta entrega solo se usa el web.
 
@@ -211,7 +215,7 @@ curl -X POST https://TU-N8N/webhook/pedido-cotizacion \
 
 Estado: se ejecutó una prueba completa del flujo web y una prueba del workflow de errores. Los pedidos 2 a 4 quedan documentados con su resultado esperado y no se ejecutaron en esta entrega. Los resultados reales están en `pruebas/resultados-de-prueba.md` y las capturas en `capturas/`.
 
-## 9. Capturas
+## 9. Capturas del canvas y de una ejecución funcional
 
 - Canvas del workflow principal: `capturas/canvas-workflow-principal.png`
 - Ejecución exitosa del flujo web (todos los nodos en verde): `capturas/ejecucion-exitosa-pedido-1.png`
