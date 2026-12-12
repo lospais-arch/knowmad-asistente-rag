@@ -1,0 +1,207 @@
+{
+  "name": "Knowmad - Indexar base de conocimiento",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "**Indexación de la base de conocimiento**\nSe ejecuta a mano cada vez que cambia un documento.\nAntes de reindexar: `truncate table documents;` en Supabase.",
+        "height": 140,
+        "width": 560,
+        "color": 4
+      },
+      "id": "92a407db-e85e-4139-8e02-fbd72779240b",
+      "name": "Nota: indexación",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "f3fc1b7b-50bc-4529-a005-fd146033ee77",
+      "name": "Ejecutar manualmente",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        64,
+        256
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const docs = [\n  {\n    \"categoria\": \"capacidades\",\n    \"fuente\": \"01-quienes-somos-y-capacidades.md\",\n    \"texto\": \"# Knowmad: quiénes somos y qué hacemos\\n\\nKnowmad SRL es una empresa argentina B2B que diseña, fabrica e implementa material de punto de venta (POP), packaging, exhibidores, showrooms y arquitectura comercial a medida para empresas de consumo masivo, electrónica y retail.\\n\\n## Cómo trabajamos\\n- Cada trabajo es un proyecto único, a medida, que responde a un pedido, un brief o una licitación del cliente.\\n- Podemos intervenir desde la hoja en blanco, materializar algo ya pensado o ejecutar un plano diseñado por otro, en el proyecto completo o en cualquiera de sus partes.\\n- Servicio 360: diseño, planos técnicos, fabricación, obra y activación en el punto de venta bajo una misma gestión.\\n- Trabajamos solo con empresas. No vendemos en línea.\\n\\n## Qué hacemos\\n- Exhibidores, góndolas, tarimas, punteras, racks y mesas de experiencia.\\n- Showrooms y corners de marca en shoppings y retail.\\n- Mobiliario a medida y trabajos en sitio: albañilería, electricidad, pisos, pintura y carpintería.\\n- Packaging de edición limitada y material promocional.\\n- Instalaciones comerciales en todo el país.\\n\\n## Fuera de alcance (a validar por los socios)\\n- Desarrollo de software o aplicaciones.\\n- Pauta publicitaria y campañas digitales.\\n- Venta de productos de catálogo o por unidad a consumidores.\\n- Obra civil de gran escala o construcción de edificios.\\n\"\n  },\n  {\n    \"categoria\": \"modulos_y_materiales\",\n    \"fuente\": \"02-modulos-estandar-y-materiales.md\",\n    \"texto\": \"# Módulos estándar y materiales\\n\\n## Módulos repetibles\\nPara los requerimientos recurrentes de retail se trabaja con módulos estándar:\\n- Góndolas.\\n- Tarimas.\\n- Punteras.\\n- Exhibidores estándar.\\n- Racks para televisores.\\n- Mesas de experiencia.\\nCotizar con módulos estándar reduce las horas de diseño y presupuesto, porque los costos unitarios están definidos de antemano.\\n\\n## Materiales habituales\\n- MDF de 18 mm laqueado o melamínico.\\n- Chapa, incluida chapa de acero inoxidable para mostradores.\\n- Acrílico de 5 mm, con gráfica intercambiable.\\n- Vidrio laminado 3+3.\\n- Cajones con guías laterales.\\n- Pisos tipo click-clack con bordes de aluminio, que permiten pasar el cableado por debajo.\\n\\n## Requisitos de shoppings y locales\\n- Muchos shoppings exigen material ignífugo y certificados (por ejemplo, de la tira LED, la fuente de alimentación y el MDF ignífugo).\\n- Algunos shoppings no aceptan iluminación backlight en ciertos tipos de instalación.\\n- Los trabajos en shoppings requieren permisos, seguros y aprobaciones de seguridad e higiene.\\n- El cableado eléctrico y de datos existente se reubica, pero no se renueva, salvo que el alcance lo incluya.\\n\"\n  },\n  {\n    \"categoria\": \"politicas\",\n    \"fuente\": \"03-politicas-de-cotizacion.md\",\n    \"texto\": \"# Políticas de cotización y calificación de pedidos\\n\\n## Reglas generales\\n- Cada pedido se registra como un legajo con el nombre AAAAMMDD Cliente Proyecto.\\n- No se informan precios ni plazos por correo sin relevar el alcance.\\n- El presupuesto detalla el alcance y no abre los costos internos de Knowmad.\\n- Las cotizaciones se siguen a los 7, 15 y 25 días si no hay respuesta.\\n- La cotización incluye la gráfica impresa inicial cuando el alcance lo indica.\\n\\n## Matriz de calificación (semáforo)\\nVerde, cotizar a medida:\\n- El pedido está dentro de las capacidades de Knowmad.\\n- La cuenta tiene una tasa de compra de 30% o más, o es una cuenta nueva con un proyecto claro e integral.\\n\\nAmarillo, cotizar con módulos estándar:\\n- El pedido es repetible con módulos estándar.\\n- La cuenta tiene una tasa de compra de 10% o menos con 5 o más cotizaciones: se cotiza con módulos y con un presupuesto orientativo previo.\\n\\nAmarillo, pedir información:\\n- Faltan medidas, cantidades, ubicación o plazo.\\n\\nRojo, declinar:\\n- El pedido está fuera de alcance.\\n\\nDerivar a un socio:\\n- Requiere obra o permisos municipales.\\n- El plazo deseado es menor a 15 días.\\n- El cliente pide un precio cerrado de inmediato.\\n- Hay un conflicto o una situación comercial especial.\\n\\n## Datos mínimos de un pedido\\nEmpresa, contacto, qué se necesita, cantidades o medidas aproximadas, ubicación, plazo deseado y si hay un plano o diseño previo.\\n\"\n  },\n  {\n    \"categoria\": \"casos\",\n    \"fuente\": \"04-casos-de-exito.md\",\n    \"texto\": \"# Casos de éxito\\n\\n## Tienda oficial de Huawei en Unicenter Shopping\\n- Primera tienda oficial de Huawei en la Argentina, en un local de 70 m².\\n- Knowmad hizo el diseño interior, los planos técnicos, la selección de materiales y la ejecución.\\n- Se resolvió en 10 días de obra, con 20 personas en tres turnos, junto con los equipos de Huawei Latinoamérica, Solnik SA y Cencosud.\\n- Incluyó permisos municipales, planos de obra, seguros, seguridad e higiene, material ignífugo, pisos, pintura, cortina de ingreso, sprinkler, mobiliario, mesas de experiencia, cartelería, activación y carga de producto.\\n- La clave fue la planificación previa y la preparación de materiales antes del primer día de obra.\\n\\n## ZTE: mesas de experiencia en todo el país\\n- Diseño, impresión, fabricación y logística de mesas de experiencia en toda la Argentina.\\n\\n## TCL: instalaciones en el año mundialista\\n- Varias instalaciones en retail en todo el país durante 2026.\\n\\n## Showrooms y exhibidores multicategoría\\n- Exhibidores multicategoría, exhibidores de heladeras y muros de marca para showrooms.\\n\\n## Packaging de edición limitada\\n- Packaging de edición limitada, como el proyecto Margarita.\\n\"\n  },\n  {\n    \"categoria\": \"faq\",\n    \"fuente\": \"05-preguntas-frecuentes.md\",\n    \"texto\": \"# Preguntas frecuentes de los clientes\\n\\n**¿Pueden ejecutar un plano diseñado por otro estudio?** Sí. Se puede trabajar desde la hoja en blanco, sobre algo ya pensado o ejecutando un plano ajeno, en el proyecto completo o en una parte.\\n\\n**¿Trabajan en shoppings?** Sí. Requiere permisos, seguros, aprobaciones de seguridad e higiene y material ignífugo, y se coordina con la administración del shopping.\\n\\n**¿Trabajan fuera de Buenos Aires?** Sí, se hicieron instalaciones en todo el país.\\n\\n**¿Cuánto tarda un proyecto?** Depende de la complejidad y de la preparación previa. Un ejemplo es la tienda de Huawei: 10 días de obra, con una preparación previa de materiales. El plazo de cada proyecto lo confirma un socio.\\n\\n**¿Cuánto cuesta?** El precio se informa después de relevar el alcance. Lo informa un socio.\\n\\n**¿Hacen packaging?** Sí, packaging y material promocional, incluida edición limitada.\\n\\n**¿Pueden hacerse cargo de todo el proyecto?** Sí, servicio 360: diseño, planos, fabricación, obra y activación.\\n\"\n  }\n];\nreturn docs.map(d => ({ json: d }));"
+      },
+      "id": "ea44dbc6-c89c-48bb-8257-b4fcdd7583ab",
+      "name": "Documentos de la base de conocimiento",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        288,
+        256
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "tableName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "documents"
+        },
+        "options": {
+          "queryName": "match_documents"
+        }
+      },
+      "id": "ee15033f-e86a-4b6c-a792-474a58c53666",
+      "name": "Guardar en Supabase (vector store)",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.3,
+      "position": [
+        496,
+        256
+      ],
+      "credentials": {
+        "supabaseApi": {
+          "id": "BtaTZTcuL1nuN1MI",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "=text-embedding-3-small",
+        "options": {}
+      },
+      "id": "73f46479-5e2d-46fc-9741-8f7d25d0af06",
+      "name": "Embeddings (OpenAI)",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        400,
+        480
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonMode": "expressionData",
+        "jsonData": "={{ $json.texto }}",
+        "options": {
+          "metadata": {
+            "metadataValues": [
+              {
+                "name": "categoria",
+                "value": "={{ $json.categoria }}"
+              },
+              {
+                "name": "fuente",
+                "value": "={{ $json.fuente }}"
+              }
+            ]
+          }
+        }
+      },
+      "id": "c8c7996c-1629-4b17-9e2b-f0f5584b7b28",
+      "name": "Cargador de documentos",
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1,
+      "position": [
+        640,
+        480
+      ]
+    },
+    {
+      "parameters": {
+        "chunkSize": 800,
+        "chunkOverlap": 100,
+        "options": {}
+      },
+      "id": "da9c0141-72f9-4705-b279-62a6417c73f0",
+      "name": "Divisor de texto",
+      "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+      "typeVersion": 1,
+      "position": [
+        640,
+        656
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Ejecutar manualmente": {
+      "main": [
+        [
+          {
+            "node": "Documentos de la base de conocimiento",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Documentos de la base de conocimiento": {
+      "main": [
+        [
+          {
+            "node": "Guardar en Supabase (vector store)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings (OpenAI)": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Guardar en Supabase (vector store)",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cargador de documentos": {
+      "ai_document": [
+        [
+          {
+            "node": "Guardar en Supabase (vector store)",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Divisor de texto": {
+      "ai_textSplitter": [
+        [
+          {
+            "node": "Cargador de documentos",
+            "type": "ai_textSplitter",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "07482d6e-74d4-45aa-a08e-8983a897f185",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "08e0e687c856afb03add8cf37bf1e367ef51cb114a2d14f778c5d5dbaffb1b84"
+  },
+  "nodeGroups": [],
+  "id": "reQsyKxs69NtTNov",
+  "tags": []
+}

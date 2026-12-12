@@ -1,0 +1,86 @@
+{
+  "name": "Knowmad - Alerta de errores",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "**Workflow de errores**\nAvisa a los socios si falla cualquier ejecución del calificador (por ejemplo, Supabase sin responder o una credencial vencida).\nSe asigna en Settings > Error workflow del workflow principal.",
+        "height": 150,
+        "width": 560,
+        "color": 7
+      },
+      "id": "ebb81fc9-49fc-41b1-9252-a0d9a993cfe1",
+      "name": "Nota: errores",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        336,
+        -144
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "78c74d18-3a1b-4ae3-854c-ad2af6006762",
+      "name": "Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        416,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "marcelo@knowmad.ar",
+        "subject": "={{ '[ERROR] ' + $json.workflow.name }}",
+        "emailType": "text",
+        "message": "={{ 'Falló una ejecución.\\n\\nNodo: ' + $json.execution.lastNodeExecuted + '\\nMensaje: ' + $json.execution.error.message + '\\nEjecución: ' + $json.execution.url }}",
+        "options": {}
+      },
+      "id": "2791b416-244a-4a7f-8ed4-e96cd21c3de6",
+      "name": "Alerta de error (Gmail)",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        656,
+        80
+      ],
+      "webhookId": "b7c76c17-308a-4f95-bc87-37260e9d25b4",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "Abp5lZUzNVFvoXLq",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Alerta de error (Gmail)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "c2e498da-7215-48e1-8c5b-f3bed9a96ecd",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "08e0e687c856afb03add8cf37bf1e367ef51cb114a2d14f778c5d5dbaffb1b84"
+  },
+  "nodeGroups": [],
+  "id": "59RaNSPSeKI543ch",
+  "tags": []
+}
